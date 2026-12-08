@@ -22,6 +22,15 @@ It is an independent project — not part of GILGAL or any other specific workfl
 
 A first functional version (folder structure, minimal CLI, Skill for Codex/Antigravity, and a real write/recall test) is planned.
 
+## Quick start (future)
+
+1. Clone or copy this repository.
+2. Point your brain root to a local folder (e.g. `C:\AI-Brain` or `~/AI-Brain`).
+3. Install the Skill from `skills/portable-ai-brain/` into Codex or Antigravity.
+4. Use the schema in `schemas/` for new records.
+
+See `docs/PORTABLE-AI-BRAIN.md` for the full architectural proposal.
+
 ## Proposed structure
 
 ```
@@ -82,8 +91,6 @@ No AI-generated text is automatically treated as evidence.
 
 Idea by David Ferreira (@crentefiel), initially developed in conversation with ChatGPT and documented as a proposal.
 
-See `docs/PORTABLE-AI-BRAIN.md` for the full architectural proposal.
-
 ---
 
-License: MIT (to be confirmed). Contributions welcome once the format stabilizes.
+License: MIT. Contributions welcome once the format stabilizes.

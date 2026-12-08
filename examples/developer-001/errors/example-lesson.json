@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "lesson-example-001",
+  "agentId": "developer-001",
+  "kind": "lesson",
+  "scope": {
+    "project": "example",
+    "language": "TypeScript"
+  },
+  "title": "Example: always verify before marking as solved",
+  "summary": "A proposed fix is not a verified lesson until a real test passes.",
+  "status": "proposed",
+  "source": {
+    "type": "human_or_agent",
+    "ref": null
+  },
+  "evidence": [],
+  "createdAt": "2026-12-08T00:00:00Z",
+  "tags": ["example", "testing", "process"],
+  "supersedes": null
+}
