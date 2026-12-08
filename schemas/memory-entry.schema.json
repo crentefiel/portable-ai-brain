@@ -2,38 +2,61 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/crentefiel/portable-ai-brain/schemas/memory-entry.schema.json",
   "title": "Portable AI Brain Memory Entry",
-  "description": "Schema for a single memory / lesson / experience record.",
+  "description": "Schema for a single memory / lesson / experience / error record. Supports both simple and richer formats.",
   "type": "object",
   "required": ["schemaVersion", "id", "agentId", "kind", "title", "status", "createdAt"],
   "properties": {
     "schemaVersion": {
       "type": "integer",
-      "minimum": 1,
-      "description": "Version of this schema."
+      "minimum": 1
     },
     "id": {
       "type": "string",
       "description": "Stable unique identifier."
     },
     "agentId": {
+      "type": "string"
+    },
+    "domain": {
       "type": "string",
-      "description": "Identifier of the agent that owns this record."
+      "description": "Logical domain (errors, knowledge, experience, ideas, etc.). Optional but recommended."
     },
     "kind": {
       "type": "string",
-      "enum": ["lesson", "error", "idea", "experience", "skill", "knowledge", "reflection"],
+      "enum": ["lesson", "error", "error_fix", "idea", "experience", "skill", "knowledge", "reflection"],
       "description": "Category of the record."
     },
     "scope": {
       "type": "object",
-      "description": "Optional scope (project, language, tool, etc.).",
+      "description": "Scope of validity (project, language, runtime, versions, cross-project authorization, etc.).",
       "additionalProperties": true
     },
     "title": {
       "type": "string"
     },
     "summary": {
-      "type": "string"
+      "type": "string",
+      "description": "Short summary suitable for retrieval."
+    },
+    "content": {
+      "type": "string",
+      "description": "Full content of the record (optional, can be longer than summary)."
+    },
+    "details": {
+      "type": "object",
+      "description": "Structured additional details.",
+      "additionalProperties": true
+    },
+    "importance": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Subjective importance (1 = low, 5 = critical)."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["hypothesis", "low", "medium", "high", "verified"],
+      "description": "How confident we are in this record."
     },
     "status": {
       "type": "string",
@@ -43,17 +66,16 @@
       "type": "object",
       "properties": {
         "type": {"type": "string"},
+        "platform": {"type": "string"},
+        "author": {"type": "string"},
         "ref": {"type": ["string", "null"]}
-      }
+      },
+      "additionalProperties": true
     },
     "evidence": {
       "type": "array",
       "items": {"type": "object"},
-      "description": "List of evidence objects (paths, SHAs, test results, etc.)."
-    },
-    "createdAt": {
-      "type": "string",
-      "format": "date-time"
+      "description": "Evidence objects (test results, SHAs, screenshots, etc.)."
     },
     "tags": {
       "type": "array",
@@ -61,6 +83,27 @@
     },
     "supersedes": {
       "type": ["string", "null"]
+    },
+    "supersededBy": {
+      "type": ["string", "null"]
+    },
+    "securityFlags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Optional security-related flags (e.g. contains-pii, needs-review)."
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Revision number of this record."
     }
   },
   "additionalProperties": false

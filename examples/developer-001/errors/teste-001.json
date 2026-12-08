@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "teste-001",
+  "agentId": "developer-001",
+  "domain": "errors",
+  "kind": "error_fix",
+  "scope": {
+    "project": "portable-ai-brain",
+    "authorizedCrossProject": true,
+    "language": null,
+    "runtime": null,
+    "versions": {}
+  },
+  "title": "Teste de instalacao do Portable AI Brain no Antigravity",
+  "summary": "O Portable AI Brain foi instalado com sucesso no Antigravity.",
+  "content": "O Portable AI Brain foi instalado com sucesso no Antigravity.",
+  "details": {},
+  "importance": 3,
+  "confidence": "hypothesis",
+  "status": "proposed",
+  "source": {
+    "type": "human_or_agent",
+    "platform": "antigravity",
+    "author": "developer-001",
+    "ref": null
+  },
+  "evidence": [],
+  "tags": [
+    "teste",
+    "antigravity",
+    "instalacao"
+  ],
+  "supersedes": null,
+  "supersededBy": null,
+  "securityFlags": [],
+  "createdAt": "2026-12-08T18:29:51.638Z",
+  "updatedAt": "2026-12-08T18:29:51.638Z",
+  "revision": 1
+}
